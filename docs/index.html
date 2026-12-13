@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DesignCraft — AI-Native Infinite Canvas UI Studio in Pure Rust · CraftLab AI</title>
+<meta name="description" content="DesignCraft is an open-source, AI-native infinite-canvas UI design studio built in 100% native Rust (egui/eframe). Generate multi-screen desktop and mobile flows, switch Living Design Tokens in one click, automate via MCP, and export clean HTML — zero Electron.">
+<meta name="keywords" content="designcraft, rust ui design tool, infinite canvas, ai ui generator, design tokens, egui, eframe, mcp server, native rust desktop, craftlab ai">
+<link rel="canonical" href="https://craftlab-ai.github.io/designcraft/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CraftLab AI">
+<meta property="og:title" content="DesignCraft — AI-Native Infinite Canvas UI Studio in Pure Rust">
+<meta property="og:description" content="Infinite canvas, multi-screen Desktop & Mobile flows, Living Design Tokens, AI & Voice chat bridge, MCP server, and clean HTML export in 100% native Rust.">
+<meta property="og:url" content="https://craftlab-ai.github.io/designcraft/">
+<meta property="og:image" content="https://craftlab-ai.github.io/designcraft/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DesignCraft — AI-Native Infinite Canvas UI Studio">
+<meta name="twitter:description" content="Built on the Craft architecture in 100% native Rust (egui). Infinite canvas, Living Design Tokens, MCP + AI Chat built in.">
+<meta name="twitter:image" content="https://craftlab-ai.github.io/designcraft/assets/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DesignCraft",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://craftlab-ai.github.io/designcraft/",
+      "downloadUrl": "https://github.com/craftlab-ai/designcraft",
+      "screenshot": "https://craftlab-ai.github.io/designcraft/assets/preview.png",
+      "description": "AI-native infinite-canvas UI design studio built in 100% native Rust on the Craft architecture with egui, Living Design Tokens, headless CLI, MCP automation, and HTML export.",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://craftlab-ai.github.io/#org",
+        "name": "CraftLab AI",
+        "url": "https://craftlab-ai.github.io/"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "designcraft",
+      "codeRepository": "https://github.com/craftlab-ai/designcraft",
+      "programmingLanguage": "Rust",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://craftlab-ai.github.io/designcraft/"
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0A0A0B;
+  --surface:#121316;
+  --surface-2:#191B20;
+  --ink:#F6F7F2;
+  --muted:#A1A7B3;
+  --line:#252830;
+  --lime:#C8F542;
+  --lime-ink:#0A0A0B;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font:500 17px/1.6 'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--lime);display:inline-block}
+.brand span.subbrand{color:var(--muted);font-weight:600}
+.bar nav{display:flex;gap:24px;align-items:center;font:600 13px 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bar nav a{text-decoration:none;transition:color .15s}
+.bar nav a:hover{color:var(--ink)}
+.bar .go{background:var(--lime);color:var(--lime-ink);padding:8px 15px;border-radius:10px;font-weight:800}
+.bar .go:hover{color:var(--lime-ink);opacity:.92}
+
+.hero{padding:84px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 12px 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--surface);color:var(--lime);margin-bottom:22px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block}
+h1{font:800 clamp(38px,5.2vw,62px)/1.03 'Inter',system-ui,sans-serif;letter-spacing:-.035em}
+h1 .accent{color:var(--lime)}
+.sub{margin-top:20px;max-width:38em;font-size:18px;color:var(--muted);line-height:1.58}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--lime);border-radius:12px;padding:12px 20px;font:700 15px 'Inter',system-ui,sans-serif;text-decoration:none;background:var(--lime);color:var(--lime-ink);cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px);opacity:.94}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:#3b404d}
+
+.shot-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.shot-card img,.shot-card video{width:100%;height:auto;border-radius:10px;display:block;background:#000}
+.shot-cap{margin-top:10px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--muted);display:flex;justify-content:space-between;padding:0 4px}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font:700 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+h2{font:800 clamp(28px,3.8vw,42px)/1.08 'Inter',system-ui,sans-serif;letter-spacing:-.025em;margin-bottom:16px;max-width:22em}
+.lead{max-width:46em;font-size:18px;color:var(--muted)}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+.pillar .idx{font:700 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--lime)}
+.pillar h3{font:800 19px 'Inter',system-ui,sans-serif}
+.pillar p{font-size:14.5px;color:var(--muted);line-height:1.5}
+
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.cmp-wrap{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+th{font:700 12px 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.hi{color:var(--lime);font-weight:700}
+
+.cli-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;overflow-x:auto;font:500 14px/1.65 'JetBrains Mono',ui-monospace,monospace;color:#E5E7EB}
+.code-title{font:700 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--lime);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:920px){
+  .hero-grid,.pillars,.cli-grid,.media-grid{grid-template-columns:1fr}
+  .bar nav a.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://craftlab-ai.github.io/">
+      <span class="dot"></span>
+      <span>CraftLab AI</span>
+      <span class="subbrand">/ designcraft</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="#pillars">Architecture</a>
+      <a class="hide-sm" href="#demo">Live Demo</a>
+      <a class="hide-sm" href="#compare">Why Native</a>
+      <a class="hide-sm" href="#quickstart">Quickstart</a>
+      <a class="go" href="https://github.com/craftlab-ai/designcraft">GitHub &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">100% Pure Rust &middot; Infinite Canvas &middot; MCP &middot; MIT/Apache-2.0</span>
+        <h1>AI-native <span class="accent">infinite canvas</span> for UI flows.</h1>
+        <p class="sub">
+          <strong>DesignCraft</strong> brings prompt-and-voice UI design to a lightweight 100% native Rust studio — multi-screen Desktop &amp; Mobile flows, one-click Living Design Tokens, command-driven Undo/Redo, MCP automation, and clean HTML export with zero Electron bloat.
+        </p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/craftlab-ai/designcraft">Star on GitHub</a>
+          <a class="btn alt" href="#demo">Watch Live Demo</a>
+          <a class="btn alt" href="#quickstart">Run with Cargo</a>
+        </div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/preview.png" alt="DesignCraft native Rust infinite canvas showing linked Desktop and Mobile screens, Living Design Tokens, and AI chat panel">
+        <div class="shot-cap">
+          <span>egui / eframe Native Infinite Canvas</span>
+          <span>Living Tokens &middot; Multi-Screen Flows</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="wrap">
+      <div class="kicker">Craft Engineering DNA</div>
+      <h2>Design by prompt, voice, or direct click — all in Rust.</h2>
+      <p class="lead">
+        Built strictly under the Craft <code>AGENTS.md</code> architecture: pure Rust workspace, Living Design Tokens, deterministic command engine, sandboxed MCP server, and clean code export.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="idx">01 / INFINITE CANVAS</span>
+          <h3>Fluid Multi-Screen Flows</h3>
+          <p>Pan and compose Desktop and Mobile screens side by side with live flow connectors at native GPU frame rates.</p>
+        </div>
+        <div class="pillar">
+          <span class="idx">02 / LIVING TOKENS</span>
+          <h3>Instant Theme Propagation</h3>
+          <p>Switch color systems, surfaces, radius, and typography once in <code>designcraft-tokens</code> — every screen updates live.</p>
+        </div>
+        <div class="pillar">
+          <span class="idx">03 / AI + VOICE + MCP</span>
+          <h3>Hybrid Editing Engine</h3>
+          <p>Every AI chat or voice instruction dispatches typed <code>Command</code>s via <code>designcraft-engine</code> + MCP <code>ui_execute</code>.</p>
+        </div>
+        <div class="pillar">
+          <span class="idx">04 / HEADLESS EXPORT</span>
+          <h3>HTML &amp; CI Ready</h3>
+          <p>Export clean semantic HTML directly from the studio or automate multi-screen generation via <code>designcraft-cli</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="kicker">Real Interface Showcase</div>
+      <h2>See DesignCraft running live — narrated walkthrough &amp; GIF.</h2>
+      <p class="lead">
+        Captured directly inside the native Rust infinite canvas: switching Living Design Tokens across linked Desktop &amp; Mobile screens, spawning new flows via AI prompts, testing Undo/Redo, and inspecting live HTML export. Need this video in Portuguese or another language? See <a href="https://github.com/craftlab-ai/designcraft/blob/master/docs/LOCALIZATION.md" style="color:var(--lime);text-decoration:underline">LOCALIZATION.md</a>.
+      </p>
+      <div class="media-grid">
+        <div class="shot-card">
+          <video src="assets/promo.mp4" poster="assets/preview.png" controls playsinline preload="metadata"></video>
+          <div class="shot-cap">
+            <span>Narrated Promo (EN &middot; Neural Voice)</span>
+            <a href="assets/promo.mp4" download style="color:var(--lime)">Download MP4 &darr;</a>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/demo.gif" alt="Animated GIF of DesignCraft infinite canvas switching themes and generating linked UI screens">
+          <div class="shot-cap">
+            <span>Live Interface Capture (GIF)</span>
+            <a href="assets/walkthrough.mp4" download style="color:var(--lime)">Raw Walkthrough MP4 &darr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="kicker">Why Native Rust</div>
+      <h2>DesignCraft vs. Heavy Browser UI Studios</h2>
+      <div class="cmp-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Browser / Cloud-Only Tools</th>
+              <th>DesignCraft (CraftLab AI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Runtime &amp; Footprint</td>
+              <td>Heavy browser tabs, 600+ MB RAM, cloud lock-in</td>
+              <td class="hi">100% Native Rust (egui / eframe), local-first</td>
+            </tr>
+            <tr>
+              <td>Design System Consistency</td>
+              <td>Manual style detachment across screens</td>
+              <td class="hi">Living Design Tokens synced across all artboards</td>
+            </tr>
+            <tr>
+              <td>AI Agent Integration</td>
+              <td>Closed vendor prompts only</td>
+              <td class="hi">Open MCP server + <code>ui-design</code> Skill + Subscription Bridge</td>
+            </tr>
+            <tr>
+              <td>Headless Automation</td>
+              <td>No native CLI or local CI rendering</td>
+              <td class="hi">Full <code>designcraft-cli</code> for HTML export &amp; MCP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <div class="kicker">Quickstart</div>
+      <h2>Build, run &amp; automate in seconds.</h2>
+      <div class="cli-grid">
+        <div>
+          <div class="code-title">Native Desktop Studio (GUI)</div>
+          <pre>git clone https://github.com/craftlab-ai/designcraft.git
+cd designcraft
+cargo run -p designcraft --release</pre>
+        </div>
+        <div>
+          <div class="code-title">Headless CLI &amp; Sandboxed MCP Server</div>
+          <pre>cargo run -p designcraft-cli -- sample-html ./landing.html
+cargo run -p designcraft-cli -- mcp \
+  --automation-read-root ./design \
+  --automation-write-root ./export</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>CraftLab AI</strong> &mdash; DesignCraft &middot; MIT OR Apache-2.0</span>
+    <span>
+      <a href="https://craftlab-ai.github.io/">CraftLab Portal</a> &middot;
+      <a href="https://github.com/craftlab-ai/designcraft">GitHub</a> &middot;
+      <a href="https://craftlab-ai.github.io/iconcraft/">IconCraft</a> &middot;
+      <a href="https://github.com/craftlab-ai/designcraft/blob/master/docs/LOCALIZATION.md">Translate Video</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

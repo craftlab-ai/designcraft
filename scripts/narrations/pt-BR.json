@@ -1,0 +1,23 @@
+{
+  "language": "pt-BR",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "segments": [
+    {
+      "text": "Conheça o DesignCraft — um estúdio de design de interfaces com canvas infinito e IA nativa, construído cem por cento em Rust nativo. Leve, rápido e sem peso de navegador.",
+      "caption": "DesignCraft · Canvas Infinito em 100% Rust Nativo (egui)"
+    },
+    {
+      "text": "Projete fluxos completos de desktop e mobile lado a lado em um canvas infinito fluido, conectados por links de navegação em tempo real.",
+      "caption": "Fluxos Desktop e Mobile · Conectores em Tempo Real"
+    },
+    {
+      "text": "Troque todo o seu Design System vivo com um clique — atualizando cores primárias, superfícies e tipografia em todas as telas ao mesmo tempo.",
+      "caption": "Living Design Tokens · Troca de Tema em 1 Clique"
+    },
+    {
+      "text": "Descreva qualquer tela no Chat de IA integrado com MCP e Skills de UI para gerar telas conectadas ao vivo, com Undo, Redo e exportação HTML limpa.",
+      "caption": "Chat IA e Voz · MCP `ui_execute` · Exportação HTML Limpa"
+    }
+  ]
+}

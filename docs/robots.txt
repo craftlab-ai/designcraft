@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://craftlab-ai.github.io/designcraft/sitemap.xml

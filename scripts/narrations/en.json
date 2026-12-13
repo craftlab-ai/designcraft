@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+0%",
+  "segments": [
+    {
+      "text": "Meet DesignCraft — an AI-native infinite-canvas UI design studio built in one hundred percent native Rust. Instant startup, ultra-low memory, and zero browser bloat.",
+      "caption": "DesignCraft · 100% Native Rust Infinite Canvas (egui)"
+    },
+    {
+      "text": "Design complete desktop and mobile flows side by side on a fluid infinite canvas, connected by live navigation links.",
+      "caption": "Multi-Screen Desktop & Mobile Flows · Live Connectors"
+    },
+    {
+      "text": "Switch your entire Living Design System in one click — updating primary accents, surfaces, and typography across every screen simultaneously.",
+      "caption": "Living Design Tokens · One-Click Theme Switching"
+    },
+    {
+      "text": "Describe any screen in the integrated AI Chat panel powered by MCP and UI Skills to spawn linked screens live, with instant Undo, Redo, and clean HTML export.",
+      "caption": "AI & Voice Bridge · MCP `ui_execute` · Clean HTML Export"
+    }
+  ]
+}
