@@ -1,0 +1,9 @@
+[package]
+name = "designcraft-canvas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+designcraft-tokens.workspace = true
+serde.workspace = true

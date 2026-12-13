@@ -1,0 +1,10 @@
+[package]
+name = "designcraft-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+designcraft-canvas.workspace = true
+designcraft-tokens.workspace = true
+serde_json.workspace = true
